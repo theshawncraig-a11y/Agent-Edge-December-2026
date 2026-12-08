@@ -7570,22 +7570,22 @@
     .hero.has-parallax { overflow: hidden; }
     .hero.has-parallax .hero-bg { bottom: -28%; will-change: transform; }
 
-    /* December CEO letter (horizontal card) */
-    .dx-letter { padding-top: clamp(44px, 5vw, 72px); padding-bottom: clamp(8px, 2vw, 24px); }
-    .dx-letter-card { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; border-radius: 26px; overflow: hidden; background: linear-gradient(135deg, #101828, #182338); box-shadow: var(--shadow-lg); color: #fff; }
-    .dx-letter-side { padding: clamp(28px, 3.5vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; background: linear-gradient(160deg, rgba(6,157,199,.22), rgba(18,183,106,.12)); border-right: 1px solid rgba(255,255,255,.1); }
-    .dx-letter-eyebrow { margin: 0 0 16px; font-size: 11px; font-weight: var(--fw-bold); letter-spacing: .3em; text-transform: uppercase; color: #20b7dc; }
-    .dx-letter-title { margin: 0; font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -.01em; font-weight: var(--fw-bold); color: #fff; }
-    .dx-letter-title em { font-style: normal; background: linear-gradient(90deg, #20b7dc, #12b76a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .dx-sign { display: flex; flex-direction: column; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18); }
-    .dx-sign b { font-size: 20px; color: #fff; }
-    .dx-sign span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 2px; }
-    .dx-letter-body { padding: clamp(28px, 3.5vw, 48px); columns: 2; column-gap: 40px; }
-    .dx-letter-body p { margin: 0 0 16px; font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.82); break-inside: avoid-column; }
-    .dx-letter-body .dx-salute { font-weight: var(--fw-semibold); color: #fff; font-size: 17px; }
+    /* December CEO letter (open layout, no box) */
+    .dx-letter { background: #ffffff; padding-top: clamp(56px, 6vw, 88px); padding-bottom: clamp(40px, 5vw, 72px); }
+    .dx-letter::before, .dx-letter::after { display: none !important; }
+    .dx-letter-card { display: grid; grid-template-columns: minmax(240px, 330px) 1fr; gap: clamp(32px, 5vw, 72px); align-items: start; max-width: 1080px; margin: 0 auto; }
+    .dx-letter-side { display: flex; flex-direction: column; }
+    .dx-letter-eyebrow { margin: 0 0 18px; font-size: 11px; font-weight: var(--fw-bold); letter-spacing: .3em; text-transform: uppercase; color: #057c9f; }
+    .dx-letter-title { margin: 0; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.12; letter-spacing: -.01em; font-weight: var(--fw-bold); color: var(--ink); }
+    .dx-letter-title em { font-style: normal; background: linear-gradient(90deg, #057c9f, #0e9157); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .dx-letter-body .dx-sign { display: flex; flex-direction: column; margin: 26px 0 0; break-inside: avoid-column; }
+    .dx-letter-body .dx-sign b { font-size: 22px; color: var(--ink); letter-spacing: -.01em; }
+    .dx-letter-body .dx-sign span { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; font-weight: var(--fw-semibold); }
+    .dx-letter-body { columns: 2; column-gap: 48px; }
+    .dx-letter-body p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; color: #2a3646; break-inside: avoid-column; }
+    .dx-letter-body .dx-salute { font-weight: var(--fw-bold); color: var(--ink); font-size: 18px; }
     @media (max-width: 1000px) {
-      .dx-letter-card { grid-template-columns: 1fr; }
-      .dx-letter-side { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.1); gap: 20px; }
+      .dx-letter-card { grid-template-columns: 1fr; gap: 28px; }
       .dx-letter-body { columns: 1; }
     }
   </style>
@@ -7640,7 +7640,6 @@
             <div class="dx-letter-side">
               <p class="dx-letter-eyebrow">A Letter From Our CEO</p>
               <h2 class="dx-letter-title">Thank you for <em>showing up this year.</em></h2>
-              <p class="dx-sign"><b>Alvaro Erize</b><span>CEO, CINC</span></p>
             </div>
             <div class="dx-letter-body">
               <p class="dx-salute">Dear CINC family,</p>
@@ -7649,6 +7648,7 @@
               <p>I want you to know we are here with you. Our team is working on some amazing things for 2027 &mdash; new ways to help you convert more of the leads you already have, respond faster when a buyer raises their hand, and make the business you have built work even harder for you. You will hear more very soon.</p>
               <p>If you have 45 minutes this week, I sat down with Tom Ferry to talk about exactly how I would approach 2027 &mdash; it is the feature in this issue.</p>
               <p>From all of us at CINC, happy holidays. Thank you for letting us be part of your business &mdash; and here is to a 2027 where your hard work pays off the way it should.</p>
+              <p class="dx-sign"><b>Alvaro Erize</b><span>CEO, CINC</span></p>
             </div>
           </article>
         </div>
