@@ -7565,6 +7565,10 @@
       #client-referrals .rf-fine { font-size: 12.5px; }
       .mobile-brand { min-height: 44px; display: inline-flex; align-items: center; }
     }
+
+    /* Header parallax (the photo drifts slower than the page) */
+    .hero.has-parallax { overflow: hidden; }
+    .hero.has-parallax .hero-bg { bottom: -28%; will-change: transform; }
   </style>
 <noscript><style>.tr-rest{grid-template-rows:1fr!important}.tr-vall{display:none!important}</style></noscript>
 </head>
@@ -8299,6 +8303,29 @@
 
 
 
+
+<script>
+/* Header parallax. Set PARALLAX_SPEED to 0 to turn it off. */
+(function () {
+  var PARALLAX_SPEED = 0.3; // 0 = off, 0.3 = photo moves at 30% of scroll speed
+  var hero = document.getElementById('top');
+  var bg = hero && hero.querySelector('.hero-bg');
+  if (!bg || !PARALLAX_SPEED) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.classList.add('has-parallax');
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var y = window.scrollY || window.pageYOffset;
+    if (y > hero.offsetHeight) return; // header off screen: nothing to move
+    bg.style.transform = 'translate3d(0,' + (y * PARALLAX_SPEED).toFixed(1) + 'px,0)';
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
+</script>
 <script>
 /* Header snowfall (seasonal). Edit SNOW to tune it; set enabled:false to turn it off.
    It also switches itself off on January 2, 2027. */
